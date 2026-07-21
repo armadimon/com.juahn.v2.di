@@ -1,0 +1,11 @@
+{
+  "name": "com.juahn.v2.di",
+  "displayName": "DI",
+  "author": "armadimon",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "license": "MIT",
+  "type": "library",
+  "description": "JuahnFrameworkV2 dependency-injection core: service locator / IoC container and a MonoBehaviour composition-root bootstrapper. Standalone, no dependencies.",
+  "dependencies": {}
+}
