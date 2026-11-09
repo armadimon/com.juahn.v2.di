@@ -40,3 +40,7 @@ DI is the wiring backbone of the framework. The other packages (`com.juahn.v2.me
 - Anywhere in the game, resolve them via `ServiceLocator.Resolve<T>()` or an injected `IServiceLocator`.
 
 None of the three packages reference each other, so each can be adopted on its own; DI simply provides a convenient single place to construct and expose them.
+
+## Package boundary validation
+
+Run `python3 Tools~/validate_package.py`. `package-policy.json` records allowed runtime assemblies, pure-core boundaries, declared dependencies and consumer-installed SDK dependencies. CI rejects unexpected references or missing Unity metadata. The existing runtime API is unchanged.

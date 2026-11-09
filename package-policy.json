@@ -1,0 +1,10 @@
+{
+  "assemblies": {
+    "juahn.v2.DI": {
+      "references": [],
+      "noEngineReferences": false
+    }
+  },
+  "assemblyOwners": {},
+  "consumerDependencies": []
+}
