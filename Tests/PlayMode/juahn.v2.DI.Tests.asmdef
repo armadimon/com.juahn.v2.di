@@ -1,0 +1,13 @@
+{
+  "name": "juahn.v2.DI.Tests",
+  "references": [
+    "juahn.v2.DI"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "autoReferenced": false
+}

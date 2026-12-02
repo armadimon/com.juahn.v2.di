@@ -18,7 +18,8 @@ namespace Juahn.V2.Services
                 throw new ArgumentNullException(nameof(instance), $"Cannot bind a null instance to {typeof(T)}.");
             }
 
-            BindInternal(typeof(T), instance, requireInterface: true);
+            ValidateBinding(typeof(T), instance, requireInterface: true);
+            _bindings.Add(typeof(T), instance);
 
             return this;
         }
@@ -32,7 +33,8 @@ namespace Juahn.V2.Services
             }
 
             // 구체 타입을 자기 자신 키로 바인딩한다(서비스 로케이터 용도). 인터페이스 제약을 건너뛴다.
-            BindInternal(typeof(T), instance, requireInterface: false);
+            ValidateBinding(typeof(T), instance, requireInterface: false);
+            _bindings.Add(typeof(T), instance);
 
             return this;
         }
@@ -50,8 +52,7 @@ namespace Juahn.V2.Services
             EnsureAssignable<T1>(instance);
             EnsureAssignable<T2>(instance);
 
-            BindInternal(typeof(T1), instance, requireInterface: true);
-            BindInternal(typeof(T2), instance, requireInterface: true);
+            BindInterfaces(instance, typeof(T1), typeof(T2));
 
             return this;
         }
@@ -72,9 +73,7 @@ namespace Juahn.V2.Services
             EnsureAssignable<T2>(instance);
             EnsureAssignable<T3>(instance);
 
-            BindInternal(typeof(T1), instance, requireInterface: true);
-            BindInternal(typeof(T2), instance, requireInterface: true);
-            BindInternal(typeof(T3), instance, requireInterface: true);
+            BindInterfaces(instance, typeof(T1), typeof(T2), typeof(T3));
 
             return this;
         }
@@ -161,7 +160,18 @@ namespace Juahn.V2.Services
             _factories.Clear();
         }
 
-        private void BindInternal(Type type, object instance, bool requireInterface)
+        private void BindInterfaces(object instance, params Type[] types)
+        {
+            for (int i = 0; i < types.Length; i++)
+            {
+                ValidateBinding(types[i], instance, requireInterface: true);
+                if (Array.IndexOf(types, types[i], 0, i) >= 0)
+                    throw new ArgumentException($"The type {types[i]} occurs twice in this binding.");
+            }
+            foreach (var type in types) _bindings.Add(type, instance);
+        }
+
+        private void ValidateBinding(Type type, object instance, bool requireInterface)
         {
             if (requireInterface && !type.IsInterface)
             {
@@ -172,8 +182,6 @@ namespace Juahn.V2.Services
             {
                 throw new ArgumentException($"The type {type} is already bound.");
             }
-
-            _bindings.Add(type, instance);
         }
 
         private static void EnsureAssignable<T>(object instance)

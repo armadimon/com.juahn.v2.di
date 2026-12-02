@@ -90,5 +90,5 @@ if (ServiceLocator.TryResolve<IScoreService>(out var maybe) && maybe != null)
 - **`Resolve<T>` throws when unbound**; `TryResolve<T>` does not. Bind before resolving, and confirm the `ServiceBootstrapper` ran.
 - **Null instances/factories throw** `ArgumentNullException`. A `BindFactory` whose factory returns `null` throws `InvalidOperationException` on first resolve.
 - **Factories are single-shot caching, not transient.** The factory runs once; the created instance is cached and the factory entry is removed. You do not get a new instance per resolve.
-- **`Bind<T1,T2>` / `Bind<T1,T2,T3>` validate assignability** — the instance must implement every listed interface or it throws `ArgumentException`.
+- **`Bind<T1,T2>` / `Bind<T1,T2,T3>` validate assignability** — the instance must implement every listed interface. All keys must be distinct and available. A rejected multi-bind leaves prior registrations and factories intact.
 - **The static `ServiceLocator` is process-global and never auto-cleared.** In the Unity editor it can carry state across play-mode sessions if domain reload is disabled; `Clean()` / `CleanDispose<T>()` to reset. `CleanDispose<T>` requires `T : IDisposable`.
